@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Solution type="AutomationFramework.Model.SolutionManagement.SolutionFile">
+  <displayName>car_washer40</displayName>
+  <description />
+  <Catalogs />
+  <Projects>
+    <Project version="0.0.37" name="car_washer40">car_washer40.afp</Project>
+  </Projects>
+  <Properties>
+    <Property key="CreationDate" value="4/7/2022 10:15:50 AM" />
+    <Property key="CreationVersionText" value="-" />
+    <Property key="LastChangeDate" value="1/14/2025 8:34:57 AM" />
+    <Property key="LastChangeVersion" value="2.27.0.10008" />
+    <Property key="LastChangeVersionText" value="Engineer HighLevel 2.27.0.0" />
+    <Property key="LastChangeUILanguage" value="en-US" />
+    <Property key="ProjectName" value="car_washer40" />
+    <Property key="OrderNumber" value="" />
+    <Property key="DrawingNumber" value="" />
+    <Property key="Customer" value="zhsys" />
+    <Property key="Comment" value="" />
+    <Property key="DoNotAskCatalogUpdate" value="False" />
+    <Property key="CP:Engineer" value="0.0.0" />
+    <Property key="CP:SM301" value="0.0.0" />
+    <Property key="CP:Safety8400" value="0.0.0" />
+    <Property key="CP:EngineerFB" value="2.27.0" />
+    <Property key="CP:PackageManagement" value="0.0.0" />
+  </Properties>
+</Solution>

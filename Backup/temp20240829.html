@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+ <div class="col-sm-5 overflow-scroll    ">
+ <!---报警信息--->
+          <!---      <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">--->
+
+
+
+
+
+                    <hr>
+
+                    <div  id="display_value">
+                        <h4 style="color:red" >运行监控 </h4>
+
+                        <div class="row" >
+                            <div class="col-sm-6">
+                               <div class="input-group">
+                                      <h5> 转台旋转实时位置      (°)</h5>
+                                        <input type="number" name="position" min="0" max="360"  maxlength="3"
+                                         autofocus  style="style=border-radius: 8px;width:20% ; height:40px"
+                                        value="0"  id="table_position"  readonly  class="form-control">
+
+                                          <button class="btn button12   btn-block btn-lg active"
+                                            data-toggle="tooltip" title=" 转台0°位置传感器动作！ "
+                                            id="0_sensor_action">0 sensor action</button>
+                                         <button class="btn button12  btn-block btn-lg active"
+                                            data-toggle="tooltip" title=" 转台180°位置传感器动作！ "
+                                            id="180_sensor_action">180 sensor action</button>
+                               </div>
+
+                                <br>
+                                <br>
+
+                               <div class="input-group">
+
+                                      <h5> Rob15行走位置  (mm):     </h5>
+                                        <input type="number" name="position" min="0" max="1500"  maxlength="3"
+                                         autofocus  style="style=border-radius: 8px;width:20% ; height:40px"
+                                        value="0"  id="Rob15_position"  readonly  class="form-control">
+                               </div>
+                                <br>
+                                <br>
+
+                           </div>
+                            <br>
+                            <br>
+
+                            <div class="col-sm-6" >
+                                     <div class="input-group">
+                                              <h5> 水压值(Mpa)</h5>
+                                                <input type="number" name="water" min="0" max="10"  maxlength="3"
+                                                 autofocus  style="style=border-radius: 8px;width:20% ; height:40px"
+                                                value="0"  id="water_pressure"  readonly  class="form-control">
+                                             </div>
+                                        <br>
+                                        <br>
+                                     <div class="input-group" >
+                                        <span class="input-group-btn">
+                                        <button class="btn button4 btn-lg" type="button"
+                                                 id="sum_flow-reload"
+                                                 onclick="sum_flow1()" >
+                                                      Reload!
+                                        </button>
+                                        </span>
+                                       合计流量值(m³)<input type="number" name="sum_flow" id="flowvalue_sum"
+                                                       style="border-radius: 8px;width:20% ; height:40px"
+                                                 maxlength="4"      min="0" max="2000" value="0" readonly  class="form-control">
+                                     </div>
+                                     <div class="input-group">
+                                          <span class="input-group-btn">
+                                            <button class="btn button4 btn-lg" type="button"
+                                                id="current_flow_reload"
+                                                onclick="current_flow1()" >
+                                                      Reload!
+                                            </button>
+                                          </span>
+                                        当前流量值(L/Min)<input type="number" name="current_flow" id="flowvalue_current"
+                                                           style="border-radius: 8px;width:20% ; height:40px"
+                                        value="0" maxlength="4" readonly class="form-control">
+                                       </div>
+                            </div>
+                            <br>
+                            <br>
+                        </div>
+                               <br>
+                               <br>
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <h5>增压变频器通讯状态</h5>
+                            <div class="input-group" >
+                                     <button class="btn button8 btn-lg " type="button" id="485_busy"
+                                            style="border-radius: 8px; width:80%">
+
+                                         <input type="text"  id="Rs485_error"
+                                              style="border-radius: 8px;width:80% ; height:50px;
+                                               transform:translate(12%, -1%); color: red"
+                                             value="No error!" readonly  class="form-control">
+                                    </button>
+                                   </div>
+                                        <br>
+                                        <br>
+                            <div class="input-group">
+                                            <span class="input-group-btn">
+                                            <button class="btn button3 btn-lg" type="button" id="ads_reload"
+                                                onclick="ads_scan()"
+                                                >Rescan:  ADS通讯&PLC状态
+                                            </button>
+                                            </span>
+                                      </div>
+                                      <br>
+                                      <br>
+                            <div class="input-group">
+                                            <span class="input-group-btn">
+                                            <button class="btn button4  btn-lg" type="button" id="alarm_check"
+                                                onclick="alarm_check()"
+                                                > Check :Alarm报警信息
+                                            </button>
+                                            </span>
+                                      </div>
+                                      <br>
+                                      <br>
+                            </div>
+                            <div class="col-sm-6">
+                                <h5>增压变频器频率输出值(Hz)</h5>
+                                <div class="input-group" >
+                                <span class="input-group-btn">
+                                <button class="btn button4 btn-lg" type="button"
+                                        id="inverter_out1"
+                                         onclick="inverter_out1()" >
+                                              Reload!
+                                </button>
+                                </span>
+                               <input type="number" name="sum_flow" id="inverter_out1_value"
+                                      style="style=border-radius: 8px;width:20% ; height:40px"
+                                   maxlength="2" min="0" max="50" value="0" readonly class="form-control">
+                             </div>
+                                <br>
+                                <br>
+                                    <div class="input-group">
+                                            <span class="input-group-btn">
+                                            <button class="btn button4 btn-lg" type="button" id="alarm_clear"
+                                             onclick="alarm_clear()"
+                                                >Clear: Alarm报警消息
+                                            </button>
+                                            </span>
+                                      </div>
+                                <br>
+                                <br>
+                                    <div class="input-group">
+                                            <span class="input-group-btn">
+                                            <button class="btn button3 btn-lg" type="button" id="alarm_show"
+                                               data-placement="right"  data-toggle="tooltip"
+                                               title=" 点击1次，显示1条报警！ "
+                                                onclick="alarm_show()"
+                                                > Show :Alarm报警信息
+                                            </button>
+                                            </span>
+                                      </div>
+                            </div>
+
+                        </div>
+                                <br>
+
+                    </div>
+
+
+
+
+
+                  <div  id="manual_supplements">
+                    <h4 style="color:red">手动给电/掉电：资源类 </h4>
+
+                    <div class="row" >
+                        <div class="col-sm-6">
+                            <br>
+                            <h5 >现场：水阀电源 </h5>
+                            <div class="btn-group-justified">
+                            <button type="button" class="btn button10 btn-lg" id="water_valve1"
+                              onclick="click_button_water_valve1()">1#</button>
+                            <button type="button" class="btn button10 btn-lg" id="water_valve2"
+                              onclick="click_button_water_valve2()" >2#</button>
+                            <button type="button" class="btn button10 btn-lg" id="water_valve3"
+                              onclick="click_button_water_valve3()">3#</button>
+                            <button type="button" class="btn button10 btn-lg" id="water_valve4"
+                              onclick="click_button_water_valve4()">4#</button>
+                            <button type="button" class="btn button10 btn-lg" id="water_valve5"
+                              onclick="click_button_water_valve5()">5#</button>
+                                <h5></h5>
+                            <button type="button" class="btn button10 btn-lg" id="water_inject"
+                              onclick="click_button_water_inject()">储水罐补水</button>
+                            <button type="button" class="btn button10 btn-lg" id="bump_inject1"
+                              onclick="click_button_highpress_bump_inject1()">高压泵进水</button>
+
+                            </div>
+
+                            <hr>
+
+                            <h5 >现场：泡沫机 </h5>
+                            <div class="btn-group-vertical">
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="foam_in"
+
+                              onclick="click_button_foam_in()" >泡沫机:电源&进水&7#气阀进气</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="foam_out"
+                              onclick="click_button_foam_out()">泡沫机:5#气阀出液</button>
+                            </div>
+                            <hr>
+
+                            <h5 >现场：空压机，水泵变频器电源 </h5>
+                            <br>
+                            <div class="btn-group-vertical">
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="air_press"
+                              onclick="click_button_air_press()">空压机</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="high_water"
+                              onclick="click_button_high_water()">高压出水泵</button>
+
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="low_water1"
+                              onclick="click_button_low_water1()">给水增压泵</button>
+
+                            </div>
+                            <br>
+                            <hr>
+                            <h4>高压泵频率输入</h4>
+                            <div class="input-group">
+                                    <br>
+                                    <span class="input-group-btn">
+                                    <button class="btn button10 btn-lg" type="button"
+                                            style="border-radius: 8px; width:100%"
+                                            title=" 提高频率：可以增大水压 " data-placement="right"
+                                            data-toggle="tooltip" id="pump_run"
+                                            onclick="click_button_pump()" >
+                                                  Go!
+                                    </button>
+                                    <button class="btn button10 btn-lg" type="button"
+                                            style="border-radius: 8px; width:100%"
+
+                                            data-toggle="tooltip" id="pump_off"
+                                            onclick="click_pump_off()" >
+                                                  Off!
+                                    </button>
+                                    </span>
+
+                                    <input type="number" name="turner" min="5" max="50" value="0"
+                                           style="style=border-radius: 8px;width:30% ; height:60px"
+                                                title="输入值范围：5~50Hz/类型：整数 " data-placement="auto"
+                                                 data-trigger="click hover focus"  data-toggle="tooltip"
+                                               id="pump_value" class="form-control">Hz
+                            </div>
+                            <h4>高压泵频率输出值(Hz)</h4>
+                            <div class="input-group" >
+                                <span class="input-group-btn">
+                                <button class="btn button4 btn-lg" type="button"
+                                        id="inverter_out2"
+                                        onclick="inverter_out2()" >
+                                              Reload!
+                                </button>
+                                </span>
+                               <input type="number" name="sum_flow" id="inverter_out2_value"
+                                      style="style=border-radius: 8px;width:30% ; height:60px"
+                                   maxlength="2" min="0" max="50" value="0" readonly class="form-control">
+                             </div>
+                            <br>
+                            <hr>
+
+                            <div class="input-group">
+                                    <br>
+                                    <h4>Rob_H横旋运行</h4>
+                                    <button class="btn button10 btn-lg" type="button"
+                                            style="border-radius: 8px; width:100%"
+                                            title=" 横旋轴运行 " data-placement="right"
+                                            data-toggle="tooltip" id="Rob_H_run"
+                                            onclick="click_button_Rob_H()" >
+                                                  Go!
+                                    </button>
+
+                            </div>
+                            <br>
+                            <hr>
+                            <div class="input-group">
+                                    <br>
+                                    <h4>Rob_V竖旋运行</h4>
+                                    <button class="btn button10 btn-lg" type="button"
+                                            style="border-radius: 8px; width:100%"
+                                            title=" 竖旋轴运行 " data-placement="right"
+                                            data-toggle="tooltip" id="Rob_V_run"
+                                            onclick="click_button_Rob_V()" >
+                                                  Go!
+                                    </button>
+                            </div>
+                            <br>
+                            <hr>
+                       </div>
+                        <div class="col-sm-6">
+                            <br>
+                            <h5 >现场：高压汽阀 </h5>
+                            <div class="btn-group-justified">
+                              <button type="button" class="btn button10 btn-lg" id="air_valve1"
+                              onclick="click_button_air_valve1()" >1#</button>
+                              <button type="button" class="btn button10 btn-lg" id="air_valve2"
+                              onclick="click_button_air_valve2()"  >2#</button>
+                              <button type="button" class="btn button10 btn-lg" id="air_valve3"
+                              onclick="click_button_air_valve3()" >3#</button>
+                              <button type="button" class="btn button10 btn-lg" id="air_valve4"
+                              onclick="click_button_air_valve4()" >4#</button>
+                                  <h5>   </h5>
+                              <button type="button" class="btn button10 btn-lg" id="air_valve6"
+                                 onclick="click_button_air_valve6()">6#吹剩水</button>
+                              <h5>   </h5>
+                              <button type="button" class="btn button10 btn-lg" id="air_valve8"
+                                 onclick="click_button_air_valve8()">8#吹传感器</button>
+                            </div>
+                            <hr>
+                            <h5 >现场：转台，Robot，制动器电源 </h5>
+                            <div class="btn-group-vertical">
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob03"
+                                 onclick="click_button_power_rob03()">Robot03</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob05"
+                                 onclick="click_button_power_rob05()">Robot05</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob10"
+                                 onclick="click_button_power_rob10()">Robot10</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob15"
+                                 onclick="click_button_power_rob15()">Robot15</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob_shift"
+                                 onclick="click_button_power_rob_shift()">Robot_shift</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob_H"
+                                 onclick="click_button_power_rob_H()">Robot_H</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_rob_V"
+                                 onclick="click_button_power_rob_V()">Robot_V</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_turnner"
+                                 onclick="click_button_power_turnner()">转台</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_break10"
+                                 onclick="click_button_power_break10()">Robot10制动器</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_break15"
+                                 onclick="click_button_power_break15()">Robot15制动器</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="power_break_turnner"
+                                 onclick="click_button_power_break_turnner()">转台制动器</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="zero_sensor"
+                                 onclick="click_button_homing_sensor()">转台Homing sensor</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="180_sensor"
+                                 onclick="click_button_180_sensor()">转台180° sensor</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="stopper_up"
+                                 onclick="click_button_stopper_up()">挡车器 Up</button>
+                            <button type="button" style="border-radius: 8px;width:100% ; height:80px"
+                                    class="btn btn-outline-danger btn-lg" id="stopper_down"
+                                 onclick="click_button_stopper_down()">挡车器 Down</button>
+
+                            </div>
+
+                        </div>
+                    </div>
+                  </div>
+              </div>
+</body>
+</html>

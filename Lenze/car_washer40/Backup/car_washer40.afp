@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project type="AutomationFramework.Model.ProjectInfoFile">
+  <key>50bc4136-03e5-46ac-9c16-826c173957fe</key>
+  <dacAssemblyName>AutomationFramework.Data, Version=1.9.0.5429, Culture=neutral, PublicKeyToken=null</dacAssemblyName>
+  <dacTypeName>AutomationFramework.Data.File.XmlEngine</dacTypeName>
+  <connectionString>car_washer40</connectionString>
+  <displayName>car_washer40</displayName>
+  <description />
+  <name>car_washer40</name>
+  <typeName>AutomationFramework.Model.Project</typeName>
+  <assemblyName>AutomationFramework.Model, Version=1.9.0.5429, Culture=neutral, PublicKeyToken=null</assemblyName>
+  <version>0.0.37</version>
+  <UsedCatalogs>
+    <Catalog version="2.124.0" name="Lenze.Device.8400HighLine">Lenze.Device.8400HighLine.afc</Catalog>
+    <Catalog version="2.6.0" name="Lenze.Device.ECATModule8400">Lenze.Device.ECATModule8400.afc</Catalog>
+  </UsedCatalogs>
+  <UsedModules>
+    <Module path="/Lenze.Device.ECATModule8400/EtherCATModule8400_V0200" lastChangeDate="2013/2/22 13:50:58" version="1.0.5">
+      <Exemplar>FU8400_HighLine_C_V18000000/EtherCATModule8400_V0200</Exemplar>
+      <ModuleInformationStore>
+        <ElementName ElementName="EtherCAT" />
+        <ElementType />
+        <CatalogName>Lenze.Device.ECATModule8400</CatalogName>
+        <CatalogVersion>2.6.0</CatalogVersion>
+        <CatalogSetup>Engineer 2.27</CatalogSetup>
+        <VarItems />
+      </ModuleInformationStore>
+    </Module>
+    <Module path="/Lenze.Device.8400HighLine/FU8400_HighLine_C_V18000000" lastChangeDate="2017/10/17 11:05:24" version="1.0.2">
+      <Exemplar>FU8400_HighLine_C_V18000000</Exemplar>
+      <ModuleInformationStore>
+        <ElementName ElementName="8400 HighLine C" />
+        <ElementType>
+          <fr-FR>Drive controller</fr-FR>
+          <de-DE>Antriebsregler</de-DE>
+          <en-US>Drive controller</en-US>
+        </ElementType>
+        <CatalogName>Lenze.Device.8400HighLine</CatalogName>
+        <CatalogVersion>2.124.0</CatalogVersion>
+        <CatalogSetup>Engineer 2.27</CatalogSetup>
+        <VarItems>
+          <ProductName>
+            <en-US>8400 HighLine C</en-US>
+            <fr>8400 HighLine C</fr>
+            <de-DE>8400 HighLine C</de-DE>
+          </ProductName>
+          <ProductRevision>
+            <en-US>18.00.00</en-US>
+            <fr>18.00.00</fr>
+            <de-DE>18.00.00</de-DE>
+          </ProductRevision>
+          <ProductFamily>
+            <en-US>8400</en-US>
+            <fr>8400</fr>
+            <de-DE>8400</de-DE>
+          </ProductFamily>
+          <VendorName>
+            <en-US>Lenze</en-US>
+            <fr>Lenze</fr>
+            <de-DE>Lenze</de-DE>
+          </VendorName>
+        </VarItems>
+      </ModuleInformationStore>
+    </Module>
+  </UsedModules>
+</Project>

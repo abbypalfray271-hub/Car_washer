@@ -1,0 +1,187 @@
+
+ {
+
+   ".bOperation_Man":false,
+   ".bOperation_Auto":false,
+   ".bSwitch_Auto":false,
+   ".bSwitch_table_rob15":false,
+   ".bInit_all": false,
+   ".bClose_All": false,
+   ".bReady_Car": false,
+   ".bStart_Washing": false,
+   ".bAllStop": false,
+   ".bAll_Reset": false,
+   ".bHome_All": false,
+   ".bPause": false,
+   ".bstep_cancel": false,
+   ".bLim_On": false,
+   ".bFault_trig": false,
+
+
+  ".bstep1_man": false,
+  ".bstep1_SystemAuto": false,
+  ".bstep2_man": false,
+  ".bstep2_SystemAuto": false,
+  ".bstep3_man": false,
+  ".bstep3_SystemAuto": false,
+  ".bstep4_man": false,
+  ".bstep4_SystemAuto": false,
+  ".bstep5_man": false,
+  ".bstep5_SystemAuto": false,
+  ".bstep6_man": false,
+  ".bstep6_SystemAuto": false,
+
+ ".bFlow_Current": false,
+ ".wFlow_CurrentValue": 0.00,
+ ".bFlow_Sum": false,
+ ".wFlow_SumValue": 0.00,
+ ".Rs485_Busy":false,
+ ".Rs485_error":1,
+
+ ".Pressure": 0.00,
+ ".position_360": 0,
+ ".bZero": false,
+ ".bZero180":false,
+ ".Robot15_PositionActualValue": 0,
+
+  ".bReset_Lenze": false,
+  ".bReset_Robot15":false,
+  ".bReset_Robot10":false,
+  ".bReset_Robot05":false,
+  ".bReset_Robot03":false,
+  ".bReset_Robot00":false,
+  ".bReset_Robot01":false,
+  ".bReset_Robot02":false,
+
+  ".bEnable_Lenze": false,
+  ".bEnable_Robot10": false,
+  ".bEnable_Robot15": false,
+  ".bEnable_Robot05": false,
+  ".bEnable_Robot03": false,
+  ".bEnable_Robot00": false,
+  ".bEnable_Robot01": false,
+  ".bEnable_Robot02": false,
+
+  ".bRobot00_StateWord[2]": false,
+  ".bRobot01_StateWord[2]": false,
+  ".bRobot02_StateWord[2]": false,
+  ".bRobot03_StateWord[2]": false,
+  ".bRobot05_StateWord[2]": false,
+  ".bRobot10_StateWord[2]": false,
+  ".bRobot15_StateWord[2]": false,
+  ".bLenzeStateWord[1]": true,
+
+
+  ".bRobot15Positioning_Manual": false,
+  ".wManPosition_Robot15": 0,
+  ".bRobot10Positioning_Manual": false,
+  ".wManPosition_Robot10": 0,
+  ".bRobot05Positioning_Manual": false,
+  ".wManPosition_Robot05": 0,
+  ".bRobot03Positioning_Manual": false,
+  ".wManPosition_Robot03": 0,
+
+   ".bTableAcc_Manual": false,
+   ".bTableDcc_Manual": false,
+   ".bTableHoming_Man": false,
+   ".bBackZero_Robot15": false,
+   ".bRobot15Acc_Manual": false,
+   ".bRobot15Dcc_Manual": false,
+   ".bRobot15_Home": false,
+   ".bBackZero_Robot10": false,
+   ".bRobot10Acc_Manual": false,
+   ".bRobot10Dcc_Manual": false,
+   ".bRobot10_Home": false,
+   ".bBackZero_Robot05": false,
+   ".bRobot05Acc_Manual": false,
+   ".bRobot05Dcc_Manual": false,
+   ".bRobot05_Home": false,
+   ".bBackZero_Robot03": false,
+   ".bRobot03Acc_Manual": false,
+   ".bRobot03Dcc_Manual": false,
+   ".bRobot03_Home": false,
+   ".bBackZero_Robot02": false,
+   ".bRobot02_Foward": false,
+   ".bRobot02_Reverse": false,
+   ".bRobot02_Home": false,
+   ".bRobot00_Foward": false,
+   ".bRobot01_Foward": false,
+
+   ".bControlWord2_Supplements[9]": false,
+   ".bControlWord2_Supplements[10]": false,
+   ".bControlWord2_Supplements[11]": false,
+   ".bControlWord2_Supplements[12]": false,
+   ".bControlWord2_Supplements[13]": false,
+   ".bControlWord1_Supplements[4]": false,
+   ".bControlWord1_Supplements[5]": false,
+
+   ".bControlWord2_Supplements[1]": false,
+   ".bControlWord2_Supplements[2]": false,
+   ".bControlWord2_Supplements[3]": false,
+   ".bControlWord2_Supplements[4]": false,
+   ".bControlWord2_Supplements[6]": false,
+   ".bControlWord2_Supplements[8]": false,
+
+   ".bControlWord2_Supplements[7]": false,
+   ".bControlWord2_Supplements[5]": false,
+
+   ".bControlWord1_Supplements[7]": false,
+   ".bControlWord1_Supplements[1]": false,
+   ".bControlWord1_Supplements[6]": false,
+
+   ".bInvert_Run": false,
+   ".bInvert_Stop": false,
+   ".bInvert_FreqIn": false,
+   ".wInvert_FreqIn": 0,
+
+   ".bInvert_FreqOut": false,
+   ".wInvert_FreqOut": 0.00,
+
+
+   ".bControlWord_Robot[3]": false,
+   ".bControlWord_Robot[1]": false,
+   ".bControlWord_Robot[2]": false,
+   ".bControlWord_Robot[0]": false,
+   ".bControlWord_Robot[10]": false,
+   ".bControlWord_Robot[9]": false,
+   ".bControlWord_Robot[8]": false,
+   ".bControlWord_Turntable[1]": false,
+   ".bControlWord_Robot[7]": false,
+   ".bControlWord_Robot[6]": false,
+   ".bControlWord_Turntable[2]": false,
+   ".bControlWord_Turntable[3]": false,
+   ".bControlWord_Turntable[6]": false,
+
+   ".bzero_table": false,
+   ".b180_table": false,
+
+   ".bman_up": false,
+   ".bstopper_up": false,
+   ".bman_down": false,
+   ".bstopper_down": false,
+
+   ".bLenzeStateWord": false,
+   ".bRobot15_StateWord": false,
+   ".bRobot10_StateWord": false,
+   ".bRobot05_StateWord": false,
+   ".bRobot03_StateWord": false,
+
+   ".bWcState_Slave": false,
+   ".uiState_Slave": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+   ".uislaveAddresses": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+
+   ".bInit_Ok": false,
+   ".bClose_Ok": false
+
+
+
+ }
+
+
+
+
+
+
+
+
+

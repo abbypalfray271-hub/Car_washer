@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html>
+
+
+
+<head>
+    <title>Car_Washer V020</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!---
+    <link rel="stylesheet" href="https://cdn.staticfile.org/twitter-bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <script src="https://cdn.staticfile.org/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.staticfile.org/popper.js/1.15.0/umd/popper.min.js"></script>
+    <script src="https://cdn.staticfile.org/twitter-bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="/eel.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/4.7.0/css/font-awesome.css">
+--->
+
+
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <script src="jquery-3.5.1.min.js"></script>
+    <script src="popper.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+    <script type="text/javascript" src="eel.js"></script>
+    <link rel="stylesheet" href="bootstrap-icons.css">
+    <link rel="stylesheet" href="font_awesome.css">
+    <script src="bootstrap.bundle.min.js"></script>
+
+
+    <script type="text/javascript" src="primary_object.js"></script>
+    <script type="text/javascript" src="primary_object_method.js"></script>
+    <script type="text/javascript" src="auto_show_object.js"></script>
+    <script type="text/javascript" src="auto_show_method.js"></script>
+    <script type="text/javascript" src="alarm_scan_object.js"></script>
+    <script type="text/javascript" src="alarm_scan_method.js"></script>
+    <script type="text/javascript" src="manu_position_object.js"></script>
+
+    <script type="text/javascript" src="machine_reset_object.js"></script>
+    <script type="text/javascript" src="machine_reset_method.js"></script>
+    <script type="text/javascript" src="jog_back0_object.js"></script>
+    <script type="text/javascript" src="jog_back0_method.js"></script>
+    <script type="text/javascript" src="manu_supplements_object.js"></script>
+    <script type="text/javascript" src="manu_supplements_method.js"></script>
+    <script type="text/javascript" src="object_update.js"></script>
+    <script type="text/javascript" src="basic_method.js"></script>
+
+    <script>
+
+            //全局变量
+            let now_time,now_alarm,state_plc,i_machine;
+
+            //提示信息tip初始化：
+            $(function () {$("[data-toggle='popover']").popover();});
+            $(function () { $("[data-toggle='tooltip']").tooltip(); });
+
+            function ch33(a) {document.getElementById(a).style.backgroundColor="#707070"}
+            function ch3(b) {document.getElementById(b).style.backgroundColor="black"}
+            function ch(c) {document.getElementById(c).style.backgroundColor="red"}
+            function ch0(d) {document.getElementById(d).style.backgroundColor="orange"}
+            function ch4(e) {document.getElementById(e).style.backgroundColor="#F0F0F0"}
+
+
+    </script>
+    <style>
+            ${overflow:scroll}
+            #init_all {visibility:hidden}
+            #init_all1 {visibility:hidden}
+            #close_all {visibility:hidden}
+            #close_all1 {visibility:hidden}
+
+            #myProgress {
+            width: 100%;
+            }
+
+            #myBar {
+            width: 100%;
+            height: 30px;
+            background-color:red;
+            text-align: right;
+            line-height: 20px;
+            color: white;
+            border:2px solid;
+            border-radius:6px;
+            }
+
+
+
+
+    </style>
+    <style>
+
+</button>
+
+
+
+    .button1 {border-radius: 8px;
+             border: 2px solid white;
+             background-color: black;
+             color: white;
+             }
+    .button2 {border-radius: 8px;
+             border: 4px solid white;
+             background-color: 	danger ;
+             color: white;
+             width: 100%;
+             height: 60px;
+             line-height: 60px;
+             text-align: center;
+             cursor: pointer;
+             }
+    .button3 {border-radius: 8px;
+             border: 4px solid red;
+             background-color: 	black ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             line-height: 60px;
+             text-align: center;
+             cursor: pointer;
+             }
+    .button4 {border-radius: 8px;
+             border: 2px solid white;
+             background-color: 	#707070 ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             }
+    .button5 {border-radius: 8px;
+             border: 4px solid white;
+             background-color:#C8C8C8 ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             line-height: 60px;
+             text-align: center;
+             cursor: pointer;
+             }
+    .button6 {border-radius: 8px;
+             border: 4px solid #707070;
+             background-color:#D8D8D8 ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             line-height: 60px;
+             text-align: center;
+             cursor: pointer;
+             }
+    .button8 {border-radius: 8px;
+             border: 4px solid red;
+             background-color: 	#707070 ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             line-height: 60px;
+             text-align: center;
+             cursor: pointer;
+             }
+    .button9 {border-radius: 8px;
+             border: 2px solid white;
+             background-color: 	#FF6600 ;
+             color: white;
+             width: 100%;
+             height: 80px;
+             }
+    .button10 {border-radius: 8px;
+             border: 2px solid white;
+             background-color: 	#707070 ;
+             color: white;
+             width: 50%;
+             height: 80px;
+             }
+    .button11 {border-radius: 8px;
+             border: 4px solid white;
+             background-color:#C8C8C8 ;
+             color: white;
+             width: 100%;
+             height: 80px;}
+     .button12 {border-radius: 8px;
+             border: 1px solid white;
+             background-color:#C8C8C8 ;
+             color: white;
+             width: 60%;
+             height: 60px;
+             line-height: 50px;
+             text-align: center;
+             cursor: pointer;
+             float: right;
+             }
+    </style>
+
+</head>
+
+<br>
+
+<body>
+
+<script>
+
+read_plc_state();
+
+//update_all();
+</script>
+
+<!---附件--->
+    <!---开机--->
+    <div class="offcanvas offcanvas-start"  id="Plc_Set" >
+            <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" > 控制系统操作(Control-System-Op):</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+            </div>
+        <div class="offcanvas-body">
+               <div>
+                  1.设备复位操作:Reset;
+                    <br>
+                  2.控制系统(PLC):启动(Run);停止(Stop)
+            </div>
+
+                    <br>
+                    <br>
+              <div class="btn-group-vertical ">
+                    <button class="btn btn-warning  btn-block btn-lg active   "
+                    data-placement="right" style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                     --bs-btn-font-size: 1.5rem;"
+                     id="plc_reset"
+                    onclick="click_plc_run()"
+                    >  置位PLC状态：复位 (Reset)</button>
+                    <br>
+                    <button class="btn btn-success  btn-block btn-lg active  "
+                    data-placement="right" style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                     --bs-btn-font-size: 1.5rem;"
+                     id="plc_run"
+                    onclick="click_plc_run()"
+                    > 置位PLC状态：运行 (Run)</button>
+                    <br>
+                    <button class="btn btn-danger  btn-block btn-lg active   "
+                    data-placement="right" style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                     --bs-btn-font-size: 1.5rem;"
+                      id="plc_stop"
+                    onclick="click_plc_run()"
+                    >  置位PLC状态：停止 (Stop)</button>
+                        <br>
+            <h5 class="offcanvas-title" > 设备操作(Machine-Op):</h5>
+
+                        <br>
+                1.有序开机(Open):上电(Power_On),初始化(Init)...
+                        <br>
+                2.有序关机(Close):运动停止(Moving_Stop),掉电(Power_Off)
+                        <br>
+                        <br>
+            <button class="bi bi-plug-fill btn btn-danger  btn-block btn-lg active "
+                    onclick="click_button_open()" style="--bs-btn-padding-y: 2rem;
+                    --bs-btn-padding-x:1rem;
+                     --bs-btn-font-size: 1.5rem;"   role="button" id="open"
+
+                   >     Open:开机
+            </button>
+                        <br>
+            <button  class="btn btn-dark  btn-block btn-lg active bi bi-plug"
+                     onclick="click_button_close()"  style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                     --bs-btn-font-size: 1.5rem;" role="button" id="close"
+                   >     Close:关机
+            </button >
+           </div>
+        </div>
+      </div>
+    <!---toast 报警,运行信息窗口位置--->
+    <div class="toast-container top-0 end-0 p-3">
+
+                    <div class="toast show " id="alert_alarm" data-autohide="false">
+                            <div class="toast-header bg-danger">
+                              <strong class="mr-auto  text-white">报警信息：</strong>
+                              <small class="text-white" id="time_stamp">2024-08-28:xxxxxxx</small>
+                            <button type="button" class="btn-close btn btn-outline-light " data-bs-dismiss="toast"
+                              aria-label="Close"></button>
+                            </div>
+                            <div class="toast-body" id="alarm_content">
+                              toast body
+                            </div>
+                    </div>
+
+
+                    <div class="toast " id="alert_run" data-autohide="false">
+                            <div class="toast-header bg-primary">
+                              <strong class="mr-auto  text-white">运行信息：</strong>
+                              <small class="text-white" id="time_stamp1">now</small>
+                      <button type="button" class="btn-close btn btn-outline-light"
+                              data-bs-dismiss="toast"
+                              aria-label="Close"></button>
+                            </div>
+                            <div class="toast-body" id="run_content">
+                              toast body
+                            </div>
+                    </div>
+        </div>
+    <!---Reset--->
+    <div class="offcanvas offcanvas-end" tabindex="-1"  id="Driver_Set" >
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" > </h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                    aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+
+                        <h4 style="color:red" >驱动器：使能,复位,故障码显示(Enable,Reset,Fault_Display) </h4>
+                                                               <br>
+                                                               <br>
+                                       <div class="row  justify-content-md-center" >
+                                                  <button type="button" class="btn btn-warning btn-lg "
+                                                     id="all_reset"     onclick="reset_all()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 1键复位：所有驱动器！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Reset_All Drivers</button>
+                                       </div>
+                                                              <br>
+                                                              <br>
+                                       <div class="row  justify-content-md-center" >
+
+                                                <h5 >转台使能、复位、故障代码 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="table_enable" data-toggle="tooltip"  title=" 开关：使能Enable！ "
+                                                      onclick="click_enable_turnner()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Enable</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="table_reset"     onclick="reset_turnner()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Reset</button>
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="turnner_error"
+                                                                   title=" 转台故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="turnner_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                        <div class="row  justify-content-md-center" >
+                                                <h5 >Robot15使能、复位、故障代码 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-success btn-lg"
+                                                       id="robot15_enable" data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                       onclick="click_enable_robot15()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Enable</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="robot15_reset"  onclick="reset_robot15()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Reset</button>
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="robot15_error"
+                                                                   title=" robot15故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="robot15_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                </div>
+                                        </div>
+                                                <br>
+                                                <br>
+                                        <div class="row  justify-content-md-center" >
+                                                <h5 >Robot03使能、复位、故障代码 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-success btn-lg"
+                                                       id="robot03_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                       onclick="click_enable_robot03()"
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Enable</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="robot03_reset"  onclick="reset_robot03()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 复位：故障！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Reset</button>
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="robot03_error"
+                                                                   title=" robot03故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="robot03_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                </div>
+                                        </div>
+                                                <br>
+                                                <br>
+                                         <div class="row  justify-content-md-center" >
+                                                <h5 >Robot_shift使能、复位、故障代码 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-success btn-lg"
+                                                       id="robot_shift_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                       onclick="click_enable_robot_shift()"
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Enable</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="robot_shift_reset"  onclick="reset_robot_shift()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 复位：故障！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Reset</button>
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="Robot_shift_error"
+                                                                   title=" Robot_shift故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Robot_shift_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                </div>
+                                         </div>
+
+                                                    <h5 >Robot10使能、复位、故障代码 </h5>
+                                                    <div class="btn-group">
+                                                        <button type="button" class="btn btn-outline-success btn-lg"
+                                                           id="robot10_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                           onclick="click_enable_robot10()"
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        >Enable</button>
+                                                        <button type="button" class="btn btn-outline-warning btn-lg"
+                                                         id="robot10_reset"  onclick="reset_robot10()" data-placement="left"
+                                                            data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        > Reset</button>
+                                                        <button type="button" class="btn btn-outline-danger btn-lg "  id="robot10_error"
+                                                                   title=" robot10故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="robot10_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                        </button>
+                                                    </div>
+
+                                                    <br>
+                                                    <br>
+                                         <div class="row  justify-content-md-center" >
+                                                    <h5 >Robot05使能、复位、故障代码 </h5>
+                                                    <div class="btn-group">
+                                                        <button type="button" class="btn btn-outline-success btn-lg"
+                                                           id="robot05_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                           onclick="click_enable_robot05()"
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        >Enable</button>
+                                                        <button type="button" class="btn btn-outline-warning btn-lg"
+                                                         id="robot05_reset"  onclick="reset_robot05()" data-placement="left"
+                                                            data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        > Reset</button>
+                                                        <button type="button" class="btn btn-outline-danger btn-lg "  id="robot05_error"
+                                                                   title=" robot05故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="robot05_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                        </button>
+
+                                                    </div>
+                                         </div>
+
+                                                    <br>
+                                                    <br>
+                                         <div class="row  justify-content-md-center" >
+                                                    <h5 >Robot_V使能、复位、故障代码 </h5>
+                                                    <div class="btn-group">
+                                                        <button type="button" class="btn btn-outline-success btn-lg"
+                                                           id="robot_V_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                           onclick="click_enable_robot_V()"
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        >Enable</button>
+                                                        <button type="button" class="btn btn-outline-warning btn-lg"
+                                                         id="robot_V_reset"  onclick="reset_robot_V()" data-placement="left"
+                                                            data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        > Reset</button>
+                                                        <button type="button" class="btn btn-outline-danger btn-lg "  id="Robot_V_error"
+                                                                   title=" Robot_V故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Robot_V_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                        </button>
+
+                                                    </div>
+                                         </div>
+                                                    <br>
+                                                    <br>
+                                         <div class="row  justify-content-md-center" >
+                                                    <h5 >Robot_H使能、复位、故障代码 </h5>
+                                                    <div class="btn-group">
+                                                        <button type="button" class="btn btn-outline-success btn-lg"
+                                                           id="robot_H_enable"  data-toggle="tooltip"  title=" 开关：使能Enable！"
+                                                           onclick="click_enable_robot_H()"
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        >Enable</button>
+                                                        <button type="button" class="btn btn-outline-warning btn-lg"
+                                                         id="robot_H_reset"  onclick="reset_robot_H()" data-placement="left"
+                                                            data-toggle="tooltip"  title=" 复位：故障！'！ "
+                                                                style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                        > Reset</button>
+                                                         <button type="button" class="btn btn-outline-danger btn-lg "  id="Robot_H_error"
+                                                                   title=" Robot_H故障代码！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Robot_H_error_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                        </button>
+
+                                                    </div>
+                                         </div>
+                               </div>
+    </div>
+    <!---开机初始化窗口--->
+    <div  class="position-fixed top-0 end-0">
+        <h4  id="init_all">开机：初始化......</h4>
+        <div  id="init_all1" class="spinner-border ms-auto text-danger"
+              role="status"
+             aria-hidden="true"></div>
+    </div>
+    <!---关机初始化窗口--->
+    <div  class="position-fixed top-0 end-0">
+                        <h4  id="close_all">有序关机......</h4>
+                        <div  id="close_all1" class="spinner-border ms-auto text-dark"
+                              role="status"
+                             aria-hidden="true"></div>
+    </div>
+    <!---洗车时间状态条--->
+     <div  class="invisible" id="auto_display">
+                    <h4  style="color:red">洗车运行:  </h4>
+
+
+                   <div id="myProgress">
+                            <div id="myBar">剩余100%</div>
+                   </div>
+
+                        <br>
+                        <div class="col-sm-12 mx-auto btn-group-vertical " >
+                              <button class="btn btn-outline-primary btn-block btn-lg " type="button"
+                                      style="--bs-btn-padding-y: 1rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                                  id="step1"
+                                  onclick="click_button_step1()">
+                                  Step1:低压水冲洗车体
+                              </button>
+
+                              <button class="btn btn-outline-primary btn-block btn-lg" type="button"
+                                      style="--bs-btn-padding-y: 1rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;" id="step2"
+                                  onclick="click_button_step2()">
+                                   Step2:喷洒泡沫
+                              </button>
+
+                              <button class="btn btn-outline-primary btn-block btn-lg " type="button"
+                                      style="--bs-btn-padding-y: 1rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;" id="step4"
+                                      onclick="click_button_step4()">
+                                  Step3:高压水洗</button>
+
+                              <button class="btn btn-outline-primary btn-block btn-lg " type="button"
+                                      style="--bs-btn-padding-y: 1rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;" id="step5"
+                                      onclick="click_button_step5()">
+                                  Step4:风干消毒</button>
+
+
+                        </div>
+     </div>
+    <!---手动定位--->
+    <div  class="offcanvas offcanvas-end" tabindex="-1"  id="manual_positioning">
+                   <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" > 手动定位:</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+            </div>
+                   <br>
+                   <div class="offcanvas-body">
+
+                            <div class="col-sm-12" >
+                                <h5>"Robot_Shift"位置</h5>
+                             <div class="input-group" >
+                                <span class="input-group-btn">
+                                <button class="btn btn-outline-success btn-lg" type="button"
+                                        style="--bs-btn-padding-y: 2rem;
+                                --bs-btn-padding-x:3rem;--bs-btn-font-size: 1.5rem;"
+                                         id="shift-position"
+                                         onclick="click_button_man_shift()" >
+                                              Go!
+                                </button>
+                                </span>
+                                <input type="number" id="shift_value" name="rob_shift"
+                                       style="style=border-radius: 8px;width:30% ; height:60px"
+                                value="0" min="0" max="360" class="form-control" autofocus
+                                title=" 输入值范围：0~360°/类型：整数 " data-placement="auto"
+                                data-trigger="click hover focus" data-toggle="tooltip"
+                                > 度°
+
+                             </div>
+                            </div>
+                                  <br>
+                            <div class="col-sm-12" >
+                                <h5>"Robot15"位置</h5>
+                             <div class="input-group" >
+                                <span class="input-group-btn">
+                                <button class="btn btn-outline-success btn-lg" type="button" style="--bs-btn-padding-y: 2rem;
+                                --bs-btn-padding-x:3rem;--bs-btn-font-size: 1.5rem;"
+                                         id="rob15-position"
+                                         onclick="click_button_man_robot15()" >
+                                              Go!
+                                </button>
+                                </span>
+                                <input type="number" id="rob15_value" name="rob15"
+                                       style="style=border-radius: 8px;width:30% ; height:60px"
+                                value="0" min="0" max="1400" class="form-control" autofocus
+                                title=" 输入值范围：0~1400mm/类型：整数 " data-placement="auto"
+                                data-trigger="click hover focus" data-toggle="tooltip"
+                                > mm
+
+                             </div>
+                            </div>
+                                  <br>
+                            <div class="col-sm-12">
+                                <h5>"Robot03“位置</h5>
+                             <div class="input-group">
+                                <span class="input-group-btn">
+                                <button class="btn btn-outline-success btn-lg" type="button" style="--bs-btn-padding-y: 2rem;
+                                --bs-btn-padding-x:3rem;--bs-btn-font-size: 1.5rem;" id="rob03-position"
+                                onclick="click_button_man_robot03()" >
+                                              Go!
+                                </button>
+                                </span>
+                                <input type="number" id="rob03_value" name="rob03"
+                                       style="style=border-radius: 8px;width:30% ; height:60px"
+                                value="0" min="0" max="285" class="form-control" autofocus
+                                title=" 输入值范围：0~285mm/类型：整数 " data-placement="auto"
+                                data-trigger="click hover focus" data-toggle="tooltip"
+                                > mm
+                             </div>
+                            </div>
+                                  <br>
+                            <div class="col-sm-12">
+                            <h5> "Robot10“位置</h5>
+                             <div class="input-group">
+                                <span class="input-group-btn">
+                                <button class="btn btn-outline-success btn-lg" type="button" style="--bs-btn-padding-y: 2rem;
+                                --bs-btn-padding-x:3rem;--bs-btn-font-size: 1.5rem;" id="rob10-position"
+                                onclick="click_button_man_robot10()"
+                                    >Go!
+                                </button>
+                                </span>
+                               <input type="number" id="rob10_value" name="rob10"
+                                      style="style=border-radius: 8px;width:30% ; height:60px"
+                                value="0" min="0" max="1000" class="form-control" autofocus
+                                title=" 输入值范围：0~1000mm/类型：整数 " data-placement="auto"
+                                data-trigger="click hover focus" data-toggle="tooltip"
+                                > mm
+                             </div>
+
+                            </div>
+                                   <br>
+                            <div class="col-sm-12">
+                                <h5>"Robot05"位置</h5>
+                             <div class="input-group">
+                                <span class="input-group-btn">
+                                <button class="btn btn-outline-success btn-lg" type="button" style="--bs-btn-padding-y: 2rem;
+                                --bs-btn-padding-x:3rem;--bs-btn-font-size: 1.5rem;" id="rob05-position"
+                                onclick="click_button_man_robot05()" >
+                                              Go!
+                                </button>
+                                </span>
+                               <input type="number" id="rob05_value" name="rob05"
+                                      style="style=border-radius: 8px;width:30% ; height:60px"
+                                value="0" min="0" max="500" class="form-control" autofocus
+                                title=" 输入值范围：0~500mm/类型：整数 " data-placement="auto"
+                                data-trigger="click hover focus" data-toggle="tooltip"
+                                > mm
+                             </div>
+                            </div>
+
+                   </div>
+    </div>
+    <!---点动--->
+    <div  class="offcanvas offcanvas-top" tabindex="-1"  id="jog">
+                   <div class="offcanvas-header">
+                    <h5 class="offcanvas-title " > 点动:</h5>
+                    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>>
+
+                   </div>
+        <div class="offcanvas-body mx-auto">
+                    <h4 style="color:red">点动&回零点 </h4>
+                    <br>
+
+                    <h5 >转台调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn btn-outline-danger btn-lg bi bi-arrow-clockwise"
+                          id="table_p"  style=" width:100% ; height:80px"
+                          onclick="turnner_p1()"
+                        >:   前进</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg bi bi-arrow-counterclockwise"
+                          id="table_n" style=" width:100% ; height:80px"
+                          onclick="turnner_n1()"
+                        >:   返回</button>
+
+                        <button type="button" class="btn button11 btn-lg bi bi-arrow-left-right"
+                            id="table_homing"
+                            onclick="click_button_home_turnner()"
+                        >:   重新寻找零点</button>
+                    </div>
+                    <br>
+                    <br>
+                    <h5 >Robot15调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn button4 btn-lg bi bi-arrow-repeat >>>"
+                          id="Rob15_zero"
+                          onclick="click_button_zero_rob15()"
+                        >  :   快速回零点</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg bi bi-arrow-right-circle-fill"
+                          id="Rob15_p" style=" width:100% ; height:80px"
+                          onclick="rob15_p1()"
+                        >:   前进</button>
+
+                        <button type="button" class="btn btn-outline-danger btn-lg bi bi-arrow-left-circle-fill"
+                          id="Rob15_n" style=" width:100% ; height:80px"
+                          onclick="rob15_n1()"
+                        >:   返回</button>
+
+                        <button type="button" class="btn button11 btn-lg bi bi-arrow-left-right"
+                            id="Rob15_homing"
+                            onclick="click_button_home_rob15()"
+                        >:   重新寻找零点</button>
+                    </div>
+                    <br>
+                    <br>
+                    <h5 >Robot10调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn button4 btn-lg"
+                          id="Rob10_zero"
+                          onclick="click_button_zero_rob10()"
+                        >快速回到>>>     零点</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob10_p" style=" width:100% ; height:80px"
+                          onclick="rob10_p1()"
+                        >+       向前进---></button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob10_n" style=" width:100% ; height:80px"
+                          onclick="rob10_n1()"
+                        >-       向返回---></button>
+
+                        <button type="button" class="btn button11 btn-lg"
+                            id="Rob10_homing"
+                            onclick="click_button_home_rob10()"
+                        >重新寻找>>>     零点</button>
+                    </div>
+                    <br>
+                    <br>
+                    <h5 >Robot05调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn button4 btn-lg"
+                          id="Rob05_zero"
+                          onclick="click_button_zero_rob05()"
+                        >快速回到>>>     零点</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob05_p" style=" width:100% ; height:80pix"
+                          onclick="rob05_p1()"
+                        >+       向前进---></button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob05_n" style=" width:100% ; height:80pix"
+                          onclick="rob05_n1()"
+                        >-       向返回---></button>
+
+                        <button type="button" class="btn button11 btn-lg"
+                            id="Rob05_homing"
+                            onclick="click_button_home_rob05()"
+                        >重新寻找>>>     零点</button>
+                    </div>
+                    <br>
+                    <br>
+                    <h5 >Robot03调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn button4 btn-lg"
+                          id="Rob03_zero"
+                          onclick="click_button_zero_rob03()"
+                        >快速回到>>>     零点</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob03_p" style=" width:100% ; height:80px"
+                          onclick="rob03_p1()"
+                        >+       向前进---></button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob03_n" style=" width:100% ; height:80px"
+                         onclick="rob03_n1()"
+                        >-       向返回---></button>
+
+                        <button type="button" class="btn button11 btn-lg"
+                            id="Rob03_homing"
+                            onclick="click_button_home_rob03()"
+                        >重新寻找>>>     零点</button>
+                    </div>
+                    <br>
+                    <br>
+                    <h5 >Robot_shift调试 </h5>
+                    <div class="btn-group">
+
+                        <button type="button" class="btn button4 btn-lg"
+                          id="Rob_shift_zero"
+                          onclick="click_button_zero_rob_shift()"
+                        >快速回到>>>     零点</button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob_shift_p" style=" width:100% ; height:80px"
+                          onclick="rob_shift_p1()"
+                        >+       向前进---></button>
+
+                        <button type="button" class="btn btn-outline-danger  btn-lg"
+                          id="Rob_shift_n" style=" width:100% ; height:80px"
+                         onclick="rob_shift_n1()"
+                        >-       向返回---></button>
+
+                        <button type="button" class="btn button11 btn-lg"
+                            id="Rob_shift_homing"
+                            onclick="click_button_home_rob_shift()"
+                        >重新寻找>>>     零点</button>
+                    </div>
+                  </div>
+    </div>
+    <!---State_Machine--->
+    <div class="offcanvas offcanvas-end" tabindex="-1"  id="State_Machine" >
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" >State Machine </h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                    aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+
+                        <h4 style="color:red" >plc模块：状态,init,op </h4>
+                                                               <br>
+                                                               <br>
+                                        <h5 >Controller_State </h5>
+                                        <div class="row  justify-content-md-center" >
+                                                  <button type="button" class="btn btn-outline-danger btn-lg "  id="Controller_State"
+                                                                   title=" Controller_State " >
+                                                        <input type="number"  id="Controller_State_data"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                  </button>
+                                       </div>
+                                                              <br>
+                                                              <br>
+                                        <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL1809_1002:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL1809_1002_State"
+                                                                   title=" EL1809_1002模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL1809_1002_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL1809_1002_init" data-toggle="tooltip"  title=" EL1809_1002：切换init状态！ "
+                                                      onclick="click_init_EL1809_1002()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL1809_1002_op"     onclick="click_op_EL1809_1002()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL1809_1002：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                        <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL1809_1003:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL1809_1003_State"
+                                                                   title=" EL1809_1003模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL1809_1003_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL1809_1003_init" data-toggle="tooltip"  title=" EL1809_1003：切换init状态！ "
+                                                      onclick="click_init_EL1809_1003()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL1809_1003_op"     onclick="click_op_EL1809_1003()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL1809_1003：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                        <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL2809_1004:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL2809_1004_State"
+                                                                   title=" EL2809_1004模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL2809_1004_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL2809_1004_init" data-toggle="tooltip"  title=" EL2809_1004：切换init状态！ "
+                                                      onclick="click_init_EL2809_1004()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL2809_1004_op"     onclick="click_op_EL2809_1004()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL2809_1004：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL2809_1005:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL2809_1005_State"
+                                                                   title=" EL2809_1005模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL2809_1005_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL2809_1005_init" data-toggle="tooltip"  title=" EL2809_1005：切换init状态！ "
+                                                      onclick="click_init_EL2809_1005()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL2809_1005_op"     onclick="click_op_EL2809_1005()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL2809_1005：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL3058_1006:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL3058_1006_State"
+                                                                   title=" EL3058_1006模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL3058_1006_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL3058_1006_init" data-toggle="tooltip"  title=" EL3058_1006：切换init状态！ "
+                                                      onclick="click_init_EL3058_1006()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL3058_1006_op"     onclick="click_op_EL3058_1006()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL3058_1006：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL4028_1007:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL4028_1007_State"
+                                                                   title=" EL4028_1007模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL4028_1007_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL4028_1007_init" data-toggle="tooltip"  title=" EL4028_1007：切换init状态！ "
+                                                      onclick="click_init_EL4028_1007()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL4028_1007_op"     onclick="click_op_EL4028_1007()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL4028_1007：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                <br>
+                                                <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL6021_1008:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL6021_1008_State"
+                                                                   title=" EL6021_1008模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL6021_1008_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL6021_1008_init" data-toggle="tooltip"  title=" EL6021_1008：切换init状态！ "
+                                                      onclick="click_init_EL6021_1008()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL6021_1008_op"     onclick="click_op_EL6021_1008()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL6021_1008：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL3054_1009:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL3054_1009_State"
+                                                                   title=" EL3054_1009模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL3054_1009_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL3054_1009_init" data-toggle="tooltip"  title=" EL3054_1009：切换init状态！ "
+                                                      onclick="click_init_EL3054_1009()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL3054_1009_op"     onclick="click_op_EL3054_1009()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL3054_1009：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL3054_1010:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL3054_1010_State"
+                                                                   title=" EL3054_1010模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL3054_1010_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL3054_1010_init" data-toggle="tooltip"  title=" EL3054_1010：切换init状态！ "
+                                                      onclick="click_init_EL3054_1010()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL3054_1010_op"     onclick="click_op_EL3054_1010()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL3054_1010：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL2809_1011:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL2809_1011_State"
+                                                                   title=" EL2809_1011模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL2809_1011_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL2809_1011_init" data-toggle="tooltip"  title=" EL2809_1011：切换init状态！ "
+                                                      onclick="click_init_EL2809_1011()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL2809_1011_op"     onclick="click_op_EL2809_1011()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL2809_1011：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL5151_1012:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL5151_1012_State"
+                                                                   title=" EL5151_1012模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL5151_1012_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL5151_1012_init" data-toggle="tooltip"  title=" EL5151_1012：切换init状态！ "
+                                                      onclick="click_init_EL5151_1012()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL5151_1012_op"     onclick="click_op_EL5151_1012()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL5151_1012：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EL6751_1013:状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EL6751_1013_State"
+                                                                   title=" EL6751_1013模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EL6751_1013_State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EL6751_1013_init" data-toggle="tooltip"  title=" EL6751_1013：切换init状态！ "
+                                                      onclick="click_init_EL6751_1013()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EL6751_1013_op"     onclick="click_op_EL6751_1013()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EL6751_1013：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_EK1110_1014 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="EK1110_1014 _State"
+                                                                   title=" EK1110_1014 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="EK1110_1014 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="EK1110_1014 _init" data-toggle="tooltip"  title=" EK1110_1014 ：切换init状态！ "
+                                                      onclick="click_init_EK1110_1014 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="EK1110_1014 _op"     onclick="click_op_EK1110_1014 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" EK1110_1014 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_8400Lenze_1015 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="8400Lenze_1015 _State"
+                                                                   title=" 8400Lenze_1015 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="8400Lenze_1015 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="8400Lenze_1015 _init" data-toggle="tooltip"  title=" 8400Lenze_1015 ：切换init状态！ "
+                                                      onclick="click_init_8400Lenze_1015 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="8400Lenze_1015 _op"     onclick="click_op_8400Lenze_1015 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 8400Lenze_1015 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_Rob15_1016 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="Rob15_1016 _State"
+                                                                   title=" Rob15_1016 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Rob15_1016 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="Rob15_1016 _init" data-toggle="tooltip"  title=" Rob15_1016 ：切换init状态！ "
+                                                      onclick="click_init_Rob15_1016 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="Rob15_1016 _op"     onclick="click_op_Rob15_1016 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Rob15_1016 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_Rob05_1017 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="Rob05_1017 _State"
+                                                                   title=" Rob05_1017 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Rob05_1017 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="Rob05_1017 _init" data-toggle="tooltip"  title=" Rob05_1017 ：切换init状态！ "
+                                                      onclick="click_init_Rob05_1017 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="Rob05_1017 _op"     onclick="click_op_Rob05_1017 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Rob05_1017 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_Rob10_1018 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="Rob10_1018 _State"
+                                                                   title=" Rob10_1018 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Rob10_1018 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="Rob10_1018 _init" data-toggle="tooltip"  title=" Rob10_1018 ：切换init状态！ "
+                                                      onclick="click_init_Rob10_1018 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="Rob10_1018 _op"     onclick="click_op_Rob10_1018 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Rob10_1018 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_Rob03_1019 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="Rob03_1019 _State"
+                                                                   title=" Rob03_1019 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="Rob03_1019 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="Rob03_1019 _init" data-toggle="tooltip"  title=" Rob03_1019 ：切换init状态！ "
+                                                      onclick="click_init_Rob03_1019 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="Rob03_1019 _op"     onclick="click_op_Rob03_1019 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Rob03_1019 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_RobShift_1020 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="RobShift_1020 _State"
+                                                                   title=" RobShift_1020 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="RobShift_1020 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="RobShift_1020 _init" data-toggle="tooltip"  title=" RobShift_1020 ：切换init状态！ "
+                                                      onclick="click_init_RobShift_1020 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="RobShift_1020 _op"     onclick="click_op_RobShift_1020 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" RobShift_1020 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_RobH_1021 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="RobH_1021 _State"
+                                                                   title=" RobH_1021 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="RobH_1021 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="RobH_1021 _init" data-toggle="tooltip"  title=" RobH_1021 ：切换init状态！ "
+                                                      onclick="click_init_RobH_1021 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="RobH_1021 _op"     onclick="click_op_RobH_1021 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" RobH_1021 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                                                 <br>
+                                                 <br>
+                                         <div class="row  justify-content-md-center" >
+
+                                                <h5 >State_RobV_1022 :状态,init,op </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-outline-danger btn-lg "  id="RobV_1022 _State"
+                                                                   title=" RobV_1022 模块状态！ " style="border-radius: 8px; width:80%">
+                                                        <input type="number"  id="RobV_1022 _State_value"
+                                                        style="border-radius: 8px; width:100% ;  color: red"
+                                                            value="0" readonly  class="form-control">
+                                                    </button>
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="RobV_1022 _init" data-toggle="tooltip"  title=" RobV_1022 ：切换init状态！ "
+                                                      onclick="click_init_RobV_1022 ()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >init</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="RobV_1022 _op"     onclick="click_op_RobV_1022 ()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" RobV_1022 ：切换op状态！ "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > op</button>
+
+                                                </div>
+                                       </div>
+                               </div>
+    </div>
+    <!---State_LaserSensor--->
+    <div class="offcanvas offcanvas-end" tabindex="-1"  id="State_LaserSensor" >
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" >State_LaserSensor </h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                    aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+
+                        <h4 style="color:red" >激光传感器：状态 </h4>
+                                                               <br>
+
+                                      <div class="col-sm-12 mx-auto btn-group-vertical "   >
+
+                                          <button class=" btn btn-outline-success  btn-block btn-lg "
+                                                style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size: 1.5rem;"
+                                                data-placement="right"
+                                                data-toggle="tooltip" title=" 激光传感器2状态 "
+                                                  id="Distance2_State"
+                                        >激光传感器2状态</button>
+                                          <button class="btn btn-outline-success   btn-block  "
+                                                 style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                                                data-placement="right"
+                                                data-toggle="tooltip" title=" 激光传感器3状态 "
+                                                  id="Distance3_State" type="button"
+                                                data-bs-toggle="offcanvas" data-bs-target="#Driver_Set"
+                                        >激光传感器3状态
+                                        </button>
+                                          <button class="btn btn-outline-success   btn-block  "
+                                                 style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                                                data-placement="right"
+                                                data-toggle="tooltip" title=" 激光传感器4状态 "
+                                                  id="Distance4_State" type="button"
+                                                  data-bs-toggle="offcanvas" data-bs-target="#State_Machine"
+                                        >激光传感器4状态
+                                        </button>
+                                          <button class="btn btn-outline-success   btn-block  "
+                                                 style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                                                data-placement="right"
+                                                data-toggle="tooltip" title=" 激光传感器5状态 "
+                                                  id="Distance5_State" type="button"
+                                                  data-bs-toggle="offcanvas" data-bs-target="#State_LaserSensor"
+                                        >激光传感器5状态
+                                        </button>
+                                          <button class="btn btn-outline-success   btn-block  "
+                                                 style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                                                data-placement="right"
+                                                data-toggle="tooltip" title=" 激光传感器6状态 "
+                                                  id="Distance6_State" type="button"
+
+                                        >激光传感器6状态
+                                          </button>
+                                      </div>
+
+
+
+
+                               </div>
+    </div>
+    <!---电源开关--->
+    <div class="offcanvas offcanvas-end" tabindex="-1"  id="power——control" >
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" >电源控制 </h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                    aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                                              <!---水阀开关--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >水阀开关 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="water_valve1" data-toggle="tooltip"  title=" 水阀1开关 "
+                                                      onclick="click_button_water_valve1()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >水阀1</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="water_valve2"     onclick="click_button_water_valve2()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 水阀2开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 水阀2</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                   <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="water_valve3" data-toggle="tooltip"  title=" 水阀3开关 "
+                                                      onclick="click_button_water_valve3()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >水阀3</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="water_valve4"     onclick="click_button_water_valve4()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 水阀4开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 水阀4</button>
+                                                </div>
+                                             </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                   <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="water_valve5" data-toggle="tooltip"  title=" 水阀5开关 "
+                                                      onclick="click_button_water_valve5()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >水阀5</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="water_inject"     onclick="click_button_water_inject()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 水箱补水阀开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 水箱补水阀</button>
+                                                </div>
+                                             </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                   <div class="btn-group">
+                                                     <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="bump_inject1"     onclick="click_button_highpress_bump_inject1()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 高压水泵进水阀开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 高压水泵进水阀</button>
+                                                </div>
+                                             </div>
+                                                    <br>
+                                             <!---气阀开关--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >气阀开关 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="air_valve1" data-toggle="tooltip"  title=" 气阀1开关 "
+                                                      onclick="click_button_air_valve1()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >气阀1</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="air_valve2"     onclick="click_button_air_valve2()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 气阀2开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 气阀2</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+                                                  <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="air_valve3" data-toggle="tooltip"  title=" 气阀3开关 "
+                                                      onclick="click_button_air_valve3()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >气阀3</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="air_valve4"     onclick="click_button_air_valve4()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 气阀4开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 气阀4</button>
+                                                  </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="air_valve6" data-toggle="tooltip"  title=" 气阀6（吹剩水）开关 "
+                                                      onclick="click_button_air_valve6()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >气阀6（吹剩水）</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="air_valve8"     onclick="click_button_air_valve8()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 气阀8（传感器吹气）开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 气阀8（传感器吹气）</button>
+                                                </div>
+                                       </div>
+                                                    <br>
+                                             <!---泡沫机开关--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >泡沫机开关 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="foam_in" data-toggle="tooltip"  title=" 泡沫机（电源,进水,7#进气）开关 "
+                                                      onclick="click_button_foam_in()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >泡沫机（电源,进水,7#进气）</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="foam_out"     onclick="click_button_foam_out()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 气阀5（泡沫机出液）开关 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 气阀5（泡沫机出液）</button>
+                                                </div>
+                                       </div>
+                                                    <br>
+                                             <!---空压机，水泵变频器电源--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >空压机，水泵变频器电源 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="low_water1" data-toggle="tooltip"  title=" 给水增压泵电源 "
+                                                      onclick="click_button_low_water1()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >给水增压泵</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="high_water"     onclick="click_button_high_water()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 高压出水泵电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 高压出水泵</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                   <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="air_press" data-toggle="tooltip"  title=" 空压机电源 "
+                                                      onclick="click_button_air_press()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >空压机</button>
+
+                                                </div>
+                                             </div>
+                                                   <br>
+                                             <!---Robot、制动器电源--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >Robot、制动器电源 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_rob03" data-toggle="tooltip"  title=" Robot03电源 "
+                                                      onclick="click_button_power_rob03()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Robot03</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="power_rob05"     onclick="click_button_power_rob05()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Robot05电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Robot05</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_rob10" data-toggle="tooltip"  title=" Robot10电源 "
+                                                      onclick="click_button_power_rob10()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Robot10</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="power_break10"     onclick="click_button_power_break10()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Robot10制动器电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Robot10制动器</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_rob15" data-toggle="tooltip"  title=" Robot15电源 "
+                                                      onclick="click_button_power_rob15()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Robot15</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="power_break15"     onclick="click_button_power_break15()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Robot15制动器电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Robot15制动器</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_rob_H" data-toggle="tooltip"  title=" Robot_H电源 "
+                                                      onclick="click_button_power_rob_H()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Robot_H</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="power_rob_V"     onclick="click_button_power_rob_V()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" Robot_V电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > Robot_V</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_rob_shift" data-toggle="tooltip"  title=" Robot_shift电源 "
+                                                      onclick="click_button_power_rob_shift()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >Robot_shift</button>
+
+                                                </div>
+                                       </div>
+                                                       <br>
+                                             <!---转台、制动器、传感器电源--->
+                                             <div class="row  justify-content-md-center" >
+
+                                                <h5 >转台、制动器、传感器电源 </h5>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="power_turnner" data-toggle="tooltip"  title=" 转台电源 "
+                                                      onclick="click_button_power_turnner()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    >转台</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="power_break_turnner"     onclick="click_button_power_break_turnner()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 转台制动器电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:2rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 转台制动器</button>
+                                                </div>
+                                       </div>
+                                             <div class="row  justify-content-md-center" >
+
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn-outline-success btn  btn-lg"
+                                                      id="homing_sensor" data-toggle="tooltip"  title=" 转台Homing sensor电源 "
+                                                      onclick="click_button_homing_sensor()" style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    >转台Homing sensor</button>
+                                                    <button type="button" class="btn btn-outline-warning btn-lg"
+                                                     id="180_sensor"     onclick="click_button_180_sensor()" data-placement="left"
+                                                        data-toggle="tooltip"  title=" 转台180° sensor电源 "
+                                                            style="--bs-btn-padding-y: 2rem;
+                                                           --bs-btn-padding-x:1rem;--bs-btn-font-size: 1.5rem;"
+                                                    > 转台180° sensor</button>
+                                                </div>
+                                       </div>
+
+                                      </div>
+
+
+
+
+                               </div>
+    </div>
+
+
+
+
+
+
+<div class="container-fluid  ">
+
+     <div class="row  justify-content-md-center ">
+
+         <div class="col-sm-8 overflow-y-scroll   "   >
+
+
+                         <h4> 系统:开机&关机&复位</h4>
+                   <div class="col-sm-6 mx-auto btn-group-vertical "   >
+
+                       <button class="btn btn-outline-success btn-block btn-lg  bi bi-diagram-3-fill "
+                                    type="button" style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                                    data-bs-toggle="offcanvas" data-bs-target="#Plc_Set"
+                       >   设备 (Machine) : Open & Close
+                            </button>
+
+                                <br>
+                   </div>
+
+
+                         <h4> 洗车</h4>
+                   <div class="row  justify-content-md-center ">
+
+                       <div class="col-sm-4 mx-auto btn-group-vertical "   >
+                             <a id="push_in" class=" btn btn-outline-secondary  btn-block btn-lg
+                              bi bi-play-circle-fill "
+                               type="button" style="--bs-btn-padding-y:3rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                               onclick="click_button_ready()"
+                               href="#display_value" role="button"     >     Ready：上车
+                            </a>
+                       </div>
+                       <div class="col-sm-4 mx-auto btn-group-vertical "   >
+                             <a id="washing" class="btn btn-outline-primary  btn-block btn-lg
+                              bi bi-cloud-rain-fill" type="button" style="--bs-btn-padding-y: 3rem;
+                               --bs-btn-padding-x:1rem; --bs-btn-font-size: 1.5rem;"
+                               href="#auto_display" role="button"
+                               onclick="click_button_wash()"
+                                   >      Start：自动清洗
+                            </a>
+                       </div>
+                       <div class="col-sm-4 mx-auto btn-group-vertical "   >
+                              <a id="step6" class="btn btn-outline-secondary  btn-block btn-lg  bi bi-eject-fill"
+                               onclick="click_button_step6()" type="button" style="--bs-btn-padding-y: 3rem;
+                               --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                               href="#display_value" role="button"     >     Done：出车
+                            </a>
+                       </div>
+
+                   </div>
+
+                                  <h4 >手动:调试,设定</h4>
+                   <div class="dropdown">
+                             <div class="col-sm-6 mx-auto btn-group-vertical  dropend-center dropend "   >
+
+                                <button class="btn btn-outline-success  btn-lg  dropdown-toggle
+                                    bi bi-person-check" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                   id="manual"  onclick="click_button_manual()" style="--bs-btn-padding-y: 2rem;
+                                   --bs-btn-padding-x:1rem; --bs-btn-font-size: 1.5rem;"
+                                     >
+                                    手动操作
+                                </button>
+
+                                  <ul class="dropdown-menu">
+                                    <li><a class=" btn btn-outline-primary btn-lg" style="--bs-btn-padding-y: 1rem;
+                                   --bs-btn-padding-x:1rem; --bs-btn-font-size: 1.5rem;" href="#jog"
+                                           data-bs-toggle="offcanvas" data-bs-target="#jog"
+                                    >点动&回零点</a></li>
+
+                                    <li><a class=" btn btn-outline-success  btn-lg" style="--bs-btn-padding-y: 1rem;
+                                   --bs-btn-padding-x:1rem; --bs-btn-font-size: 1.5rem;"
+                                           data-bs-toggle="offcanvas" data-bs-target="#manual_positioning"
+                                    >手动:定位</a></li>
+
+                                    <li> <a class="btn btn-outline-danger btn-lg " style="--bs-btn-padding-y:1rem;
+                                    --bs-btn-padding-x:1rem; --bs-btn-font-size:1.5rem; "href="#manual_supplements"
+                                             data-bs-toggle="offcanvas" data-bs-target="#power——control"
+                                     >资源类：电源&调试</a> </li>
+                                  </ul>
+                            </div>
+                  </div>
+                                    <br>
+                                    <br>
+                                    <br>
+                                     <h4>特殊处理</h4>
+                    <div class="row  justify-content-md-center ">
+                                 <div class="col-sm-3 mx-auto btn-group-vertical "   >
+                                            <button class="btn btn-outline-danger  btn-block btn-lg
+                                             bi bi-exclamation-triangle-fill " style="--bs-btn-padding-y: 2rem;
+                                             --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                                                    title=" 紧急情况：切断机器电源 "
+                                                    data-placement="right"
+                                                    data-toggle="tooltip"  id="emergency"
+                                                    onclick="click_button_emergency()"
+                                                    >     紧急停车:Emergency Stop</button>
+                                 </div>
+                                 <div class="col-sm-3 mx-auto btn-group-vertical "   >
+                                     <a class="btn btn-outline-warning   btn-block btn-lg  bi bi-tools "
+                                                data-placement="right"
+                                    data-toggle="tooltip" title=" '自动运行'被迫中断后:所有驱动器的状态需要复位Reset "
+                                      id="reset" style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                                    onclick="click_button_reset()"
+                                        data-bs-toggle="offcanvas" data-bs-target="#Driver_Set"
+                                     >     运动驱动器复位：Reset Drivers </a>
+                                 </div>
+                                 <div class="col-sm-3 mx-auto btn-group-vertical "   >
+                                     <a class="btn btn btn-outline-success   btn-block btn-lg
+                                     bi bi-pause-circle-fill" style="--bs-btn-padding-y: 2rem;
+                                     --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                               data-placement="right" data-toggle="tooltip"  title=" 用于空载调试...暂停复位后：可从断点恢复！ "
+                                    id="pause" onclick="click_button_pause()"
+                                   href="#display_value" role="button" >     运动驱动器暂停：Drivers Pause/Run</a>
+                                 </div>
+                                 <div class="col-sm-3 mx-auto btn-group-vertical "   >
+                                     <a class="btn btn-outline-warning  btn-block btn-lg
+                                     bi bi-skip-end-circle-fill" style="--bs-btn-padding-y: 2rem;
+                                     --bs-btn-padding-x:1rem;
+                                     --bs-btn-font-size: 1.5rem;"
+                               data-placement="right" data-toggle="tooltip"  title=" 取消所有洗车步骤 "
+                                    id="step_cancel" onclick="click_step_cancel()"
+                                    href="#auto_display" role="button">     洗车Step取消:Step Cancel</a>
+                                 </div>
+                    </div>
+
+
+          </div>
+
+         <div class="col-sm-4   ">
+                        <h4>报警&运行提示</h4>
+                  <div class="col-sm-12 mx-auto btn-group-vertical "   >
+                      <button class=" btn btn-outline-danger  btn-block btn-lg "
+                            style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size: 1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" 限位会触发急停！ "
+                              id="limit"
+                    >限位触发：Limit</button>
+                      <button class="btn btn-outline-danger   btn-block  "
+                             style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" 驱动器报警：输出关断！ "
+                              id="Fault_trig" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#Driver_Set"
+                    >驱动器报警：Driving Fault
+                    </button>
+                      <button class="btn btn-outline-danger   btn-block  "
+                             style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" State Machine:报警信息 "
+                              id="StateMachine_warning" type="button"
+                              data-bs-toggle="offcanvas" data-bs-target="#State_Machine"
+                    >State Machine:报警
+                    </button>
+                      <button class="btn btn-outline-danger   btn-block  "
+                             style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" 激光传感器（LaserSensor）在线状态 "
+                              id="LaserSensor_state" type="button"
+                              data-bs-toggle="offcanvas" data-bs-target="#State_LaserSensor"
+                    >LaserSensor:On_Line
+                    </button>
+                      <button class="btn btn-outline-danger   btn-block  "
+                             style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" 原始位置数据丢失：请注意！ "
+                              id="initial_position_lost" type="button"
+
+                    >原始位置数据丢失
+                    </button>
+                      <button class="btn btn-outline-danger   btn-block  "
+                             style="--bs-btn-padding-y: 2rem; --bs-btn-padding-x: 1rem; --bs-btn-font-size:1.5rem;"
+                            data-placement="right"
+                            data-toggle="tooltip" title=" 扫描数据丢失：请注意！ "
+                              id="scan_data" type="button"
+                      >扫描数据丢失
+                    </button>
+                 </div>
+               </div>
+
+     </div>
+</div>
+
+
+</body>
+
+</html>
